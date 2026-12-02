@@ -22,6 +22,7 @@ export const SYSTEM_ROLES = [
       "announcement:send@all",
       "performance:read@all", "performance:manage",
       "discipline:read@all", "discipline:manage",
+      "report:read",
     ],
   },
   {
@@ -37,6 +38,7 @@ export const SYSTEM_ROLES = [
       "announcement:send@all",
       "performance:read@all",
       "discipline:read@all",
+      "report:read",
     ],
   },
   {
@@ -70,7 +72,7 @@ export const SYSTEM_ROLES = [
   {
     name: "Auditor",
     description: "Read-only: the audit trail, accounts, records and leave. Never PII or pay.",
-    grants: ["audit:read", "user:read", "employee:read@all", "leave:read@all"],
+    grants: ["audit:read", "user:read", "employee:read@all", "leave:read@all", "report:read"],
   },
 ] as const;
 

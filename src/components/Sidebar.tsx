@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Home, Users, ShieldCheck, ScrollText, LogOut, Menu, X, KeyRound, UserRound, Contact, Network,
-  CalendarDays, CalendarRange, Inbox, Settings2, Briefcase, TrendingUp, DoorOpen, Search, BadgeCheck, Mail, Megaphone, Target, Scale,
+  CalendarDays, CalendarRange, Inbox, Settings2, Briefcase, TrendingUp, DoorOpen, Search, BadgeCheck, Mail, Megaphone, Target, Scale, BarChart3,
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "./Logo";
@@ -29,6 +29,7 @@ const ICONS = {
   megaphone: Megaphone,
   target: Target,
   scale: Scale,
+  chart: BarChart3,
 } satisfies Record<string, LucideIcon>;
 
 export type NavSection = {

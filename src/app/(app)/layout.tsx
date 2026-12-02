@@ -58,6 +58,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         ...only(has(ctx, "promotion:initiate") || has(ctx, "promotion:approve"), { href: "/promotions", label: "Promotions", icon: "promotion" }),
         ...only(managesExits || has(ctx, "separation:approve") || has(ctx, "clearance:signoff"), { href: "/separations", label: "Exits", icon: "exit" }),
         ...only(runsDiscipline, { href: "/discipline", label: "Discipline", icon: "scale", badge: discipline.mine }),
+        ...only(has(ctx, "report:read"), { href: "/reports", label: "Reports", icon: "chart" }),
       ],
     },
     {

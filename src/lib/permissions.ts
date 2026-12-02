@@ -74,6 +74,9 @@ export const PERMISSIONS = [
   { key: "discipline:read", group: "Discipline", label: "View disciplinary cases and warnings", scoped: true },
   { key: "discipline:manage", group: "Discipline", label: "Open cases, run hearings, decide outcomes and appeals", scoped: false },
 
+  // Reports (each section also needs access to its own data, e.g. pay totals need everyone's pay)
+  { key: "report:read", group: "Reports", label: "View HR reports and download them as spreadsheets", scoped: false },
+
   // Announcements
   { key: "announcement:send", group: "Announcements", label: "Send announcements and meeting invites (by email too)", scoped: true },
 ] as const satisfies readonly PermissionDef[];
