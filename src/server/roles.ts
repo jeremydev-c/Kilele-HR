@@ -21,6 +21,7 @@ export const SYSTEM_ROLES = [
       "separation:initiate@all", "separation:approve@all", "clearance:signoff",
       "announcement:send@all",
       "performance:read@all", "performance:manage",
+      "discipline:read@all", "discipline:manage",
     ],
   },
   {
@@ -35,6 +36,7 @@ export const SYSTEM_ROLES = [
       "separation:initiate@all", "clearance:signoff",
       "announcement:send@all",
       "performance:read@all",
+      "discipline:read@all",
     ],
   },
   {

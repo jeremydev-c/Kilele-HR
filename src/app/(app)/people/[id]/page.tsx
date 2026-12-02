@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightLeft, Briefcase, Lock, Pencil, TrendingDown, TrendingUp, UserCheck, UserMinus, UserPlus, Users, Wallet } from "lucide-react";
+import { ArrowRightLeft, Briefcase, Lock, Pencil, Scale, TrendingDown, TrendingUp, UserCheck, UserMinus, UserPlus, Users, Wallet } from "lucide-react";
 import { requireCtx } from "@/server/context";
 import { load } from "@/server/page";
 import { getEmployee } from "@/server/services/employees";
+import { activeWarnings } from "@/server/services/discipline";
+import { has } from "@/server/authz";
 import { PII_FIELDS, PII_LABELS } from "@/server/employeeView";
 import { gradeLabel } from "@/lib/grades";
 import { Badge, PageHeader, fmtDate } from "@/components/ui";
@@ -73,6 +75,8 @@ export default async function EmployeePage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const ctx = await requireCtx();
   const { view: e, managerVisible, reports, history, actions } = await load(getEmployee(ctx, id));
+  const warnings = await activeWarnings(ctx, id);
+  const runsDiscipline = has(ctx, "discipline:manage") && !e.access.own && e.status !== "separated";
   const editable = e.access.edit && e.status !== "separated";
   const editHref = (section: string) => (editable ? `/people/${e.id}/edit#${section}` : undefined);
 
@@ -179,6 +183,24 @@ export default async function EmployeePage({ params }: { params: Promise<{ id: s
             </Section>
           ) : (
             <Locked title="Pay" what="salary" />
+          )}
+
+          {warnings && (warnings.length > 0 || runsDiscipline) && (
+            <Section title="Conduct">
+              {warnings.length ? (
+                <ul className="space-y-2 text-sm">
+                  {warnings.map((w) => (
+                    <li key={w.id} className="flex flex-wrap items-center justify-between gap-2">
+                      <Link href={`/discipline/${w.id}`} className="flex items-center gap-2 font-medium hover:underline"><Scale className="size-4 text-amber-600" />{w.decision}</Link>
+                      <span className="text-stone-500">{w.underAppeal ? "Under appeal · " : ""}on file until {fmtDate(w.expiresOn)} · {w.number}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-stone-500">No warnings on file.</p>
+              )}
+              {runsDiscipline && <Link href={`/discipline/new?employee=${e.id}`} className="btn-secondary mt-4"><Scale className="size-4" /> Open a case</Link>}
+            </Section>
           )}
 
           <Section title="Career history">

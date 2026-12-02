@@ -217,3 +217,20 @@ export function reviewTurn(p: { name: string; cycle: string; heading: string; li
     note: "Reviews are private: only you, your manager and HR can read them.",
   });
 }
+
+// ---------------------------------------------------------------- discipline
+
+/**
+ * Discipline emails say as little as possible: a mailbox can be read over a
+ * shoulder or shared. The subject never says "disciplinary"; the details are
+ * behind the sign-in.
+ */
+export function confidential(p: { name: string; subject: string; heading: string; line: string; details?: [string, string][]; link: string }) {
+  return layout(p.subject, {
+    heading: p.heading,
+    lines: [`Hi ${esc(first(p.name))}, ${p.line}`],
+    details: p.details,
+    button: { label: "Open in Kilele HR", url: p.link },
+    note: "This is confidential. Please don't forward it.",
+  });
+}

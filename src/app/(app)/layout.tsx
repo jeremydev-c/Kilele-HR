@@ -4,6 +4,7 @@ import { has } from "@/server/authz";
 import { inboxCount } from "@/server/services/approvals";
 import { unreadAnnouncements } from "@/server/services/announcements";
 import { performanceTurns } from "@/server/services/performance";
+import { disciplineWaiting } from "@/server/services/discipline";
 import { Sidebar, type NavSection } from "@/components/Sidebar";
 import { logoutAction } from "../actions";
 
@@ -13,7 +14,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   // The menu only shows what this person can use. (The pages and actions
   // check again on the server: hiding a link is not security.)
-  const [waiting, unread, reviewTurns] = await Promise.all([inboxCount(ctx), unreadAnnouncements(ctx), performanceTurns(ctx)]);
+  const [waiting, unread, reviewTurns, discipline] = await Promise.all([inboxCount(ctx), unreadAnnouncements(ctx), performanceTurns(ctx), disciplineWaiting(ctx)]);
+  const runsDiscipline = has(ctx, "discipline:read") || has(ctx, "discipline:manage");
   const approver = (["leave:approve", "promotion:approve", "separation:approve", "recruitment:manage"] as const).some((p) => has(ctx, p));
   const leaveScopes = ctx.grants.get("leave:read");
   const seesOthersLeave = !!leaveScopes && [...leaveScopes].some((s) => s !== "own");
@@ -33,6 +35,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         ...only(!!ctx.employee || has(ctx, "announcement:send"), { href: "/announcements", label: "Announcements", icon: "megaphone", badge: unread }),
         ...only(!!ctx.employee && has(ctx, "leave:apply"), { href: "/leave", label: "My leave", icon: "leave", exact: true }),
         ...only(!!ctx.employee || has(ctx, "performance:read") || has(ctx, "performance:manage"), { href: "/performance", label: "Performance", icon: "target", badge: reviewTurns }),
+        // Shown to an employee only while a letter or hearing involves them.
+        ...only(!runsDiscipline && discipline.show, { href: "/discipline", label: "Letters from HR", icon: "scale", badge: discipline.mine }),
         ...only(!!ctx.employee, { href: `/people/${ctx.employee?.id}`, label: "My profile", icon: "person" }),
       ],
     },
@@ -53,6 +57,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         ),
         ...only(has(ctx, "promotion:initiate") || has(ctx, "promotion:approve"), { href: "/promotions", label: "Promotions", icon: "promotion" }),
         ...only(managesExits || has(ctx, "separation:approve") || has(ctx, "clearance:signoff"), { href: "/separations", label: "Exits", icon: "exit" }),
+        ...only(runsDiscipline, { href: "/discipline", label: "Discipline", icon: "scale", badge: discipline.mine }),
       ],
     },
     {

@@ -362,3 +362,60 @@ export function onReviewStep(r: { _id: unknown; cycleName: string; dueOn: string
     }]);
   })().catch(quiet(`review ${stage}`));
 }
+
+// ---------------------------------------------------------------- discipline
+
+type CaseLike = {
+  _id: unknown; number: string; employeeId: unknown; employeeName: string; openedById: string;
+  showCause: { respondBy?: string | null }; hearing?: { at?: Date | null; where?: string | null; panel?: { employeeId?: unknown; name?: string | null }[] } | null;
+  outcome?: { decidedById?: string | null; appealBy?: string | null } | null;
+};
+
+/** Users who run discipline (discipline:manage), optionally leaving someone out. */
+async function disciplineManagers(exceptUserId?: string | null) {
+  const users = await User.find({ status: "active" }).lean();
+  const out: Recipient[] = [];
+  for (const u of users) {
+    if (String(u._id) === exceptUserId) continue;
+    if (has(await ctxForUser(u, null), "discipline:manage")) out.push({ email: u.email, name: u.name });
+  }
+  return out;
+}
+
+export function onCaseStep(c: CaseLike, step: "opened" | "response" | "hearing" | "outcome" | "appeal" | "appealDecided") {
+  return (async () => {
+    const link = `${appUrl()}/letters/${c._id}`; // a neutral address: the inbox shows nothing about the matter
+    const mail = (to: Recipient, subject: string, heading: string, line: string, details?: [string, string][]): Outgoing => ({
+      to: to.email, toName: to.name, kind: `discipline.${step}`, entity: "disciplinaryCase", entityId: String(c._id),
+      ...T.confidential({ name: to.name, subject, heading, line, details, link }),
+    });
+    const employee = (await staffAddresses([c.employeeId])).get(String(c.employeeId));
+    const asRecipient = (x?: { to: string; name: string }) => (x ? { email: x.to, name: x.name } : null);
+    const out: Outgoing[] = [];
+    const emp = asRecipient(employee);
+
+    if (step === "opened" && emp) {
+      out.push(mail(emp, "A letter from HR for you", "HR has written to you", "HR has written to you about a work matter and would like your written reply.", [["Reference", c.number], ["Reply by", day(c.showCause.respondBy!)]]));
+    }
+    if (step === "response") {
+      const opener = await User.findById(c.openedById).lean();
+      if (opener) out.push(mail({ email: opener.email, name: opener.name }, `${c.number}: reply received`, `${c.employeeName} has replied`, `${T.esc(c.employeeName)} has sent their written reply. The next step is the hearing.`, [["Reference", c.number]]));
+    }
+    if (step === "hearing" && c.hearing?.at) {
+      const when = nairobi.format(new Date(c.hearing.at));
+      if (emp) out.push(mail(emp, `Meeting with HR: ${when}`, "You're invited to a meeting with HR", "you're invited to a meeting about the letter HR sent you. You may bring a colleague or a union representative with you: tell us who in Kilele HR.", [["When", `${when} (Nairobi time)`], ["Where", c.hearing.where ?? ""], ["Reference", c.number]]));
+      const panel = await staffAddresses((c.hearing.panel ?? []).map((p) => p.employeeId));
+      for (const p of panel.values()) out.push(mail({ email: p.to, name: p.name }, `Hearing panel: ${c.number}, ${when}`, "You're on a hearing panel", `you're on the panel for case ${T.esc(c.number)}. Please read the case and the employee's reply before the hearing.`, [["When", `${when} (Nairobi time)`], ["Where", c.hearing.where ?? ""]]));
+    }
+    if (step === "outcome" && emp) {
+      out.push(mail(emp, "HR's decision", "HR has made a decision", "HR has recorded a decision on the matter you met about. You can read it, and appeal if you disagree, in Kilele HR.", [["Reference", c.number], ...(c.outcome?.appealBy ? [["Appeal by", day(c.outcome.appealBy)] as [string, string]] : [])]));
+    }
+    if (step === "appeal") {
+      for (const m of await disciplineManagers(c.outcome?.decidedById)) out.push(mail(m, `${c.number}: appeal lodged`, `${c.employeeName} has appealed`, `${T.esc(c.employeeName)} has appealed the decision on ${T.esc(c.number)}. Someone other than the first decision-maker must hear it.`));
+    }
+    if (step === "appealDecided" && emp) {
+      out.push(mail(emp, "Your appeal has been decided", "Your appeal has been decided", "HR has decided your appeal. You can read the decision in Kilele HR.", [["Reference", c.number]]));
+    }
+    await sendToStaff(out);
+  })().catch(quiet(`discipline ${step}`));
+}

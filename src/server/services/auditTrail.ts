@@ -18,6 +18,7 @@ export const AUDIT_CATEGORIES = {
   promotion: "Promotions",
   separation: "Separation",
   performance: "Performance",
+  discipline: "Discipline",
   audit: "Audit checks",
 } as const;
 

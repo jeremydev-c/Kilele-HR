@@ -70,6 +70,10 @@ export const PERMISSIONS = [
   { key: "performance:read", group: "Performance", label: "View performance reviews and ratings", scoped: true },
   { key: "performance:manage", group: "Performance", label: "Run review cycles (start and close) and follow every review", scoped: false },
 
+  // Discipline (the employee always sees their own case, and panel members the cases they hear)
+  { key: "discipline:read", group: "Discipline", label: "View disciplinary cases and warnings", scoped: true },
+  { key: "discipline:manage", group: "Discipline", label: "Open cases, run hearings, decide outcomes and appeals", scoped: false },
+
   // Announcements
   { key: "announcement:send", group: "Announcements", label: "Send announcements and meeting invites (by email too)", scoped: true },
 ] as const satisfies readonly PermissionDef[];

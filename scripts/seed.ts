@@ -38,6 +38,7 @@ import { proposeMovement } from "@/server/services/movements";
 import { signClearance, startSeparation, submitExitInterview } from "@/server/services/separations";
 import { acknowledgeReview, setGoals, startCycle, submitManagerReview, submitSelfReview } from "@/server/services/performance";
 import { Review } from "@/server/models/Performance";
+import { decideAppeal, decideCase, lodgeAppeal, openCase, respondToCase, scheduleHearing, setCompanion } from "@/server/services/discipline";
 import { demoCvPdf } from "./demoPdf";
 
 /** Kenyan defaults (Employment Act 2007). HR can change them in Leave settings. */
@@ -697,6 +698,48 @@ Please get anything big merged by the 16th. Ian is on call for emergencies.`,
     manager: [[5, 5], "Top performer two quarters running, and the reason we're opening Mombasa."],
     ack: [true, "Thank you, Lucy."],
   });
+
+  // ---- Discipline: three cases at different steps -----------------------------------
+  // John replied; Grace has to set the hearing (the demo). Alex got a written warning
+  // and didn't appeal (it shows on his profile). Agnes appealed a final warning that Grace
+  // decided, so someone else must hear it: Brian can, Grace can't (separation of duties).
+  void decideAppeal; // the appeal is left for the demo
+  const john = await openCase(await ctxOf("grace"), {
+    employeeId: String(ids.get("john")), category: "absence", incidentDate: d("2026-10-27"), respondDays: "7",
+    allegation: "You were absent from work on 27, 28 and 29 October 2026 without approved leave and without telling your supervisor, Joseph Omondi.",
+    evidence: "Gate log shows no entry on the three days. Joseph called him on the 27th and 28th with no answer. No leave request in the system.",
+  }, on("2026-10-30"));
+  await respondToCase(await ctxOf("john"), john, {
+    text: "My mother was taken ill in Nakuru on the 26th and I travelled overnight. My phone was lost on the way, which is why I couldn't call. I have the hospital admission note and can bring it.",
+  }, on("2026-11-02"));
+
+  const alex = await openCase(await ctxOf("grace"), {
+    employeeId: String(ids.get("alex")), category: "lateness", incidentDate: d("2026-09-18"), respondDays: "7",
+    allegation: "You reported to work after 9:30 a.m. on 11 days between 1 and 18 September 2026, missing the 8:30 a.m. sales stand-up each time, after a verbal reminder from Lucy Chebet on 29 August.",
+    evidence: "Biometric clock-in report for September. Lucy's note of the 29 August conversation.",
+  }, on("2026-09-22"));
+  await respondToCase(await ctxOf("alex"), alex, { text: "I accept I was late. The Thika Road works added an hour to my commute and I should have left earlier. It won't happen again." }, on("2026-09-24"));
+  await scheduleHearing(await ctxOf("grace"), alex, { date: d("2026-10-06"), time: "10:00", where: "HR meeting room", panelIds: [String(ids.get("grace")), String(ids.get("lucy"))] }, on("2026-09-25"));
+  await setCompanion(await ctxOf("alex"), alex, { companion: "Sharon Jepkoech (colleague)" }, on("2026-09-29"));
+  await decideCase(await ctxOf("grace"), alex, {
+    notes: "Alex attended with Sharon Jepkoech. He accepted the lateness and explained the road works on Thika Road. Lucy confirmed the verbal reminder on 29 August.",
+    decision: "written_warning", reason: "The lateness is admitted and continued after a clear reminder. Alex's honesty and good record otherwise mean a written warning rather than anything stronger.",
+  }, on("2026-10-07"));
+
+  const vehicleCase = await openCase(await ctxOf("grace"), {
+    employeeId: String(ids.get("agnes")), category: "misconduct", incidentDate: d("2026-10-12"), respondDays: "5",
+    allegation: "On Sunday 12 October 2026 you used company vehicle KDE 214J for a personal trip to Naivasha without permission, driving 186 km.",
+    evidence: "Fleet tracker log for KDE 214J on 12 October. Fuel card statement.",
+  }, on("2026-10-14"));
+  await respondToCase(await ctxOf("agnes"), vehicleCase, { text: "I took the car to see a supplier's warehouse in Naivasha on the way to a family event. Part of the trip was for work, and I didn't think I needed to ask on a Sunday." }, on("2026-10-16"));
+  await scheduleHearing(await ctxOf("grace"), vehicleCase, { date: d("2026-10-22"), time: "14:00", where: "HR meeting room", panelIds: [String(ids.get("grace")), String(ids.get("joseph"))] }, on("2026-10-17"));
+  await decideCase(await ctxOf("grace"), vehicleCase, {
+    notes: "Agnes attended alone (she chose not to bring anyone). There is no supplier visit in the procurement log for that day. Joseph confirmed weekend use of vehicles needs his written approval.",
+    decision: "final_warning", reason: "Using a company vehicle for a personal trip without permission is serious misconduct. No supplier visit was logged. A final written warning.",
+  }, on("2026-10-23"));
+  await lodgeAppeal(await ctxOf("agnes"), vehicleCase, {
+    grounds: "The supplier visit was real: I met the warehouse manager at Naivasha Logistics Park and can give his number. I accept I should have asked first, but a final warning is too harsh for a first matter.",
+  }, on("2026-10-28"));
 
   const leaveCount = await LeaveRequest.countDocuments();
   const accounts = await User.countDocuments();
