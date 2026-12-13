@@ -95,7 +95,7 @@ export default async function HomePage() {
                 tasks.map((t) => (
                   <ListRow key={t.href} href={t.href}>
                     <span className="flex items-center gap-3">
-                      <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-b from-stone-700 to-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"><t.icon className="size-4" /></span>
+                      <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"><t.icon className="size-4" /></span>
                       <span className="font-medium">{t.text}</span>
                     </span>
                   </ListRow>
@@ -132,7 +132,7 @@ export default async function HomePage() {
                     <li key={d.name} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-3 text-sm">
                       <span className="truncate text-stone-600">{d.name}</span>
                       <span className="h-2 rounded-full bg-stone-100">
-                        <span className="block h-full rounded-full bg-gradient-to-r from-stone-500 to-black" style={{ width: `${(d.n / org.departments[0].n) * 100}%` }} />
+                        <span className="block h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${(d.n / org.departments[0].n) * 100}%` }} />
                       </span>
                       <span className="text-right font-medium tabular-nums">{d.n}</span>
                     </li>

@@ -4,31 +4,35 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 
-  /* Neutral greys in the Apple style (the whole app uses the "stone" names). */
-  --color-stone-50: #f5f5f7;
-  --color-stone-100: #ececf0;
-  --color-stone-200: #e2e2e7;
-  --color-stone-300: #d2d2d7;
-  --color-stone-400: #a1a1a6;
-  --color-stone-500: #6e6e73;
-  --color-stone-600: #515154;
-  --color-stone-700: #3a3a3c;
-  --color-stone-800: #2c2c2e;
-  --color-stone-900: #1d1d1f;
-  --color-stone-950: #111113;
+  /* Warm greys with a little plum in them (the whole app uses the "stone" names). 900 is Usiku, night. */
+  --color-stone-50: #fff8f1;
+  --color-stone-100: #f6edea;
+  --color-stone-200: #ebe1e1;
+  --color-stone-300: #d9ccd2;
+  --color-stone-400: #a696a6;
+  --color-stone-500: #716076;
+  --color-stone-600: #5a4863;
+  --color-stone-700: #43304c;
+  --color-stone-800: #36203f;
+  --color-stone-900: #2a1033;
+  --color-stone-950: #1b0922;
 
-  /* Obsidian: the accent is ink. Black on white, with glitter where it counts. */
-  --color-brand-50: #f4f4f6;
-  --color-brand-100: #e8e8ec;
-  --color-brand-200: #d4d4da;
-  --color-brand-300: #a9a9b0;
-  --color-brand-400: #6e6e75;
-  --color-brand-500: #3a3a3e;
-  --color-brand-600: #1c1c1f;
-  --color-brand-700: #0d0d0f;
-  --color-brand-800: #050506;
-  --color-brand-900: #000000;
-  --color-brand-950: #000000;
+  /* Alfajiri, first light: coral up to 500 (tints, highlights, focus), then plum from 600 for
+     links, ticks and buttons, so the brand never looks like a red warning. */
+  --color-brand-50: #fff2ec;
+  --color-brand-100: #ffe1d7;
+  --color-brand-200: #ffc8b7;
+  --color-brand-300: #ff9f84;
+  --color-brand-400: #fd7756;
+  --color-brand-500: #fb5330;
+  --color-brand-600: #4b1f5a;
+  --color-brand-700: #3a1647;
+  --color-brand-800: #2a1033;
+  --color-brand-900: #1f0b26;
+  --color-brand-950: #14061a;
+
+  --color-sun: #ffbf2e;  /* Jua, sun: small touches only */
+  --color-snow: #fff6ec; /* Theluji, summit snow: light text and the logo on plum */
 }
 
 @layer base {
@@ -55,10 +59,10 @@
 @utility btn {
   @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium whitespace-nowrap transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
 }
-/* Glossy black, with a glint that sweeps across on hover. */
+/* Plum, with a glint that sweeps across on hover. */
 @utility btn-primary {
   @apply btn relative overflow-hidden text-white;
-  background: linear-gradient(180deg, #3b3b3f 0%, #161618 50%, #000 100%);
+  background: linear-gradient(180deg, #54286280 0%, transparent 60%), var(--color-brand-800);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 18px -10px rgb(0 0 0 / 0.55);
   &::after {
     content: "";
@@ -72,7 +76,11 @@
     transform: translateX(130%);
   }
 }
-/* White pill for use on black. */
+/* The one thing to press on a dark page: plum on coral. */
+@utility btn-coral {
+  @apply btn bg-brand-500 font-semibold text-stone-900 hover:bg-brand-400;
+}
+/* White pill for use on plum. */
 @utility btn-light {
   @apply btn bg-white text-stone-900 shadow-sm hover:bg-stone-100;
 }
@@ -122,15 +130,19 @@
 }
 
 @layer components {
-  /* Black that glitters: a deep sheen with two layers of tiny stars, one of them twinkling. */
+  /* The sky before sunrise: plum night, first light low on one side, two layers of tiny stars (one twinkling). */
   .glitter {
     position: relative;
     isolation: isolate;
-    color: #f5f5f7;
+    color: var(--color-snow);
     background:
-      radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.11), transparent 55%),
-      radial-gradient(90% 60% at 100% 100%, rgb(190 195 215 / 0.09), transparent 60%),
-      #070708;
+      radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.07), transparent 55%),
+      radial-gradient(90% 60% at 100% 100%, rgb(251 83 48 / 0.34), transparent 62%),
+      var(--color-brand-800);
+  }
+  /* Thin top bars: no glow, it squashes into a red strip. */
+  .glitter-bar {
+    background: var(--color-brand-800);
   }
   .glitter::before,
   .glitter::after {

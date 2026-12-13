@@ -74,7 +74,7 @@ export function Sidebar({
           />
         </form>
       )}
-      <nav className="flex-1 overflow-y-auto px-3 pb-4">
+      <nav className="flex-1 overflow-y-auto px-3 pb-4 [scrollbar-color:rgb(255_255_255/0.25)_transparent] [scrollbar-width:thin]">
         {sections.map((s) => (
           <div key={s.title || "me"} className="mb-5">
             {s.title && <p className="px-3 pb-1 text-[11px] font-medium tracking-[0.08em] text-white/40 uppercase">{s.title}</p>}
@@ -92,10 +92,10 @@ export function Sidebar({
                         active ? "bg-white font-medium text-stone-900 shadow-[0_0_24px_-6px_rgba(255,255,255,0.45)]" : "text-white/75 hover:bg-white/10 hover:text-white"
                       }`}
                     >
-                      <Icon className={`size-[18px] ${active ? "text-stone-900" : "text-white/50"}`} strokeWidth={1.75} />
+                      <Icon className={`size-[18px] ${active ? "text-brand-500" : "text-white/50"}`} strokeWidth={1.75} />
                       <span className="flex-1">{item.label}</span>
                       {!!item.badge && (
-                        <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-semibold tabular-nums ${active ? "bg-stone-900 text-white" : "bg-white text-stone-900"}`}>{item.badge}</span>
+                        <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-semibold tabular-nums ${active ? "bg-stone-900 text-white" : "bg-brand-500 text-stone-900"}`}>{item.badge}</span>
                       )}
                     </Link>
                   </li>
@@ -108,7 +108,7 @@ export function Sidebar({
 
       <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 px-2 py-1.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-stone-900">{initials(user.name)}</span>
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sun text-sm font-semibold text-stone-900">{initials(user.name)}</span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium">{user.name}</span>
             <span className="block truncate text-xs text-white/50">{user.roles[0] ?? "No role"}</span>
@@ -134,7 +134,7 @@ export function Sidebar({
   return (
     <>
       {/* Phone and tablet: a slim top bar; the menu opens as a full-screen sheet. */}
-      <div className="glitter sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 lg:hidden">
+      <div className="glitter glitter-bar sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 lg:hidden">
         <Link href="/dashboard"><Logo light /></Link>
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" className="rounded-lg p-2 hover:bg-white/10">
           <Menu className="size-5" />

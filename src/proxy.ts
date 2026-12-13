@@ -15,5 +15,5 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   // Everything except the public home page ("/"), login, careers pages, the cron job (it checks its own secret), and static files.
-  matcher: ["/((?!login|careers|api/cron|_next/static|_next/image|favicon.ico).+)"],
+  matcher: ["/((?!login|careers|api/cron|_next/static|_next/image|favicon.ico|icons/).+)"],
 };

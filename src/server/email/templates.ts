@@ -14,25 +14,25 @@ type Block = { heading: string; lines: string[]; details?: [string, string][]; b
 
 function layout(subject: string, b: Block): Mail {
   const details = b.details?.length
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:20px 0;border-collapse:collapse;background:#f5f5f7;border-radius:12px">${b.details
-        .map(([k, v]) => `<tr><td style="padding:10px 16px;color:#6e6e73;font-size:14px;width:38%">${esc(k)}</td><td style="padding:10px 16px;color:#1d1d1f;font-size:14px;font-weight:600">${esc(v)}</td></tr>`)
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:20px 0;border-collapse:collapse;background:#fff6ec;border-radius:12px">${b.details
+        .map(([k, v]) => `<tr><td style="padding:10px 16px;color:#716076;font-size:14px;width:38%">${esc(k)}</td><td style="padding:10px 16px;color:#2a1033;font-size:14px;font-weight:600">${esc(v)}</td></tr>`)
         .join("")}</table>`
     : "";
   const button = b.button
-    ? `<p style="margin:26px 0 8px"><a href="${esc(b.button.url)}" style="display:inline-block;background:#0b0b0c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px">${esc(b.button.label)}</a></p>
-       <p style="margin:0;color:#a1a1a6;font-size:12px;word-break:break-all">Or open: ${esc(b.button.url)}</p>`
+    ? `<p style="margin:26px 0 8px"><a href="${esc(b.button.url)}" style="display:inline-block;background:#2a1033;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px">${esc(b.button.label)}</a></p>
+       <p style="margin:0;color:#85748a;font-size:12px;word-break:break-all">Or open: ${esc(b.button.url)}</p>`
     : "";
-  const html = `<!doctype html><html><body style="margin:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1d1d1f">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:28px 12px"><tr><td align="center">
+  const html = `<!doctype html><html><body style="margin:0;background:#fff6ec;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#2a1033">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff6ec;padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden">
-<tr><td style="background:#0b0b0c;padding:22px 28px"><span style="display:inline-block;width:26px;height:26px;border-radius:7px;background:#ffffff;vertical-align:middle"></span><span style="color:#ffffff;font-size:17px;font-weight:600;vertical-align:middle;margin-left:10px">Kilele Group</span></td></tr>
+<tr><td style="background:#2a1033;padding:22px 28px"><span style="display:inline-block;width:28px;height:28px;border-radius:7px;background:#fb5330;color:#fff6ec;font-size:18px;line-height:28px;font-weight:700;text-align:center;vertical-align:middle">K</span><span style="color:#ffffff;font-size:17px;font-weight:600;vertical-align:middle;margin-left:10px">Kilele Group</span></td></tr>
 <tr><td style="padding:30px 28px 28px">
 <h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;letter-spacing:-0.02em">${esc(b.heading)}</h1>
-${b.lines.map((l) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:#3a3a3c">${l}</p>`).join("")}
+${b.lines.map((l) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:#43304c">${l}</p>`).join("")}
 ${details}${button}
-${b.note ? `<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#6e6e73">${b.note}</p>` : ""}
+${b.note ? `<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#716076">${b.note}</p>` : ""}
 </td></tr></table>
-<p style="max-width:560px;margin:16px auto 0;font-size:12px;color:#a1a1a6">Kilele Group Ltd · Nairobi. You're getting this because of your application or job at Kilele.</p>
+<p style="max-width:560px;margin:16px auto 0;font-size:12px;color:#85748a">Kilele Group Ltd · Nairobi. You're getting this because of your application or job at Kilele.</p>
 </td></tr></table></body></html>`;
   // Plain-text version: same words, no markup.
   const strip = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
@@ -185,7 +185,7 @@ export function announcement(p: { name: string; from: string; title: string; bod
   const paragraphs = p.body.split(/\n{2,}/).map((para) => esc(para).replace(/\n/g, "<br>"));
   return layout(p.meeting ? `Meeting: ${p.title}, ${p.meeting.when}` : p.title, {
     heading: p.title,
-    lines: [`<span style="color:#6e6e73">From ${esc(p.from)}</span>`, ...paragraphs],
+    lines: [`<span style="color:#716076">From ${esc(p.from)}</span>`, ...paragraphs],
     details: p.meeting ? [["When", `${p.meeting.when} (Nairobi time)`], ["Length", `${p.meeting.minutes} minutes`], ["Where", p.meeting.where]] : undefined,
     button: { label: p.meeting ? "See the meeting" : "Open in Kilele HR", url: p.link },
   });

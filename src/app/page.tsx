@@ -44,7 +44,7 @@ export default async function SitePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="glitter sticky top-0 z-30 border-b border-white/10">
+      <header className="glitter glitter-bar sticky top-0 z-30 border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" aria-label="Kilele Group home"><Logo light label="Kilele Group" /></Link>
           <nav className="flex items-center gap-1 text-sm">
@@ -68,7 +68,7 @@ export default async function SitePage() {
               Kilele Group builds logistics and payments tools for the shops, traders and fleets that keep the region running.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#jobs" className="btn-light h-11 rounded-full px-6 text-[15px]">
+              <a href="#jobs" className="btn-coral h-11 rounded-full px-6 text-[15px]">
                 See open jobs{jobs.length > 0 && <span className="rounded-full bg-stone-900 px-2 text-xs text-white tabular-nums">{jobs.length}</span>}
               </a>
               <Link href={staff.href} className="btn h-11 rounded-full px-6 text-[15px] text-white ring-1 ring-white/30 ring-inset hover:bg-white/10">
@@ -88,7 +88,7 @@ export default async function SitePage() {
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {WORK.map((w) => (
                 <div key={w.title} className="card p-6">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-b from-stone-700 to-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
                     <w.icon className="size-5" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold">{w.title}</h3>
@@ -183,7 +183,7 @@ export default async function SitePage() {
               <h2 className="text-[28px] leading-tight font-semibold sm:text-[32px]">Already at Kilele?</h2>
               <p className="mt-2 max-w-md text-white/65">Sign in to Kilele HR for your leave, approvals, profile and team.</p>
             </div>
-            <Link href={staff.href} className="btn-light h-11 rounded-full px-6 text-[15px]">{staff.label} <ArrowRight className="size-4" /></Link>
+            <Link href={staff.href} className="btn-coral h-11 rounded-full px-6 text-[15px]">{staff.label} <ArrowRight className="size-4" /></Link>
           </div>
         </section>
       </main>

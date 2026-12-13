@@ -51,7 +51,7 @@ export default async function AnnouncementPage({ params, searchParams }: { param
             <>
               <p className="mt-4 text-stone-500">Seen by {a.seen} of {a.total}</p>
               <div className="mt-2 h-2 rounded-full bg-stone-100">
-                <div className="h-full rounded-full bg-gradient-to-r from-stone-500 to-black" style={{ width: `${a.total ? (a.seen / a.total) * 100 : 0}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-500" style={{ width: `${a.total ? (a.seen / a.total) * 100 : 0}%` }} />
               </div>
               <ul className="mt-4 max-h-72 space-y-1.5 overflow-y-auto">
                 {a.readers.map((r) => (

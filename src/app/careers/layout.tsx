@@ -6,7 +6,7 @@ export const metadata = { title: { default: "Careers at Kilele Group", template:
 export default function CareersLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="glitter">
+      <header className="glitter glitter-bar">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
           <Link href="/" className="flex items-center gap-2">
             <Logo light label="Kilele Group" />

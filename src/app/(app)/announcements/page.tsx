@@ -30,7 +30,7 @@ export default async function AnnouncementsPage() {
               trailing={<span className="hidden text-xs text-stone-400 sm:inline">{fmtDate(a.createdAt)}</span>}
             >
               <span className="flex items-start gap-3">
-                <span className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ${a.unread ? "bg-gradient-to-b from-stone-700 to-black text-white" : "bg-stone-100 text-stone-500"}`}>
+                <span className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ${a.unread ? "bg-gradient-to-b from-brand-600 to-brand-800 text-white" : "bg-stone-100 text-stone-500"}`}>
                   <Icon className="size-4" />
                 </span>
                 <span className="min-w-0">

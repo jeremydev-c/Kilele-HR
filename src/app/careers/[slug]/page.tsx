@@ -34,7 +34,7 @@ function JobEnded({ ended }: { ended: NonNullable<Awaited<ReturnType<typeof ende
   const filled = ended.reason === "filled";
   return (
     <div className="mx-auto max-w-xl py-6 text-center">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-gradient-to-b from-stone-700 to-black text-white">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-gradient-to-b from-brand-600 to-brand-800 text-white">
         <PartyPopper className="size-6" />
       </span>
       <h1 className="mt-5 text-3xl font-semibold tracking-tight">{filled ? "This position has been filled" : "Applications for this job have closed"}</h1>
